@@ -7,6 +7,191 @@
     <meta name="description" content="garage">
     <link rel="stylesheet" href="/style.css">
     <title>garage game</title>
+    <style>* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-image: linear-gradient(-45deg, #0b0d10, #111317);
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    color: #c02620;
+    font-size: 48px;
+    letter-spacing: 4px;
+    text-align: center;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+    animation: h1-intro 1s 0s 1 both;
+}
+
+@keyframes h1-intro {
+    0% {
+        opacity: 0;
+        transform: scale(1.4);
+    }
+
+    50% {
+        opacity: 1;
+        transform: rotate(-10deg) scale(1);
+    }
+
+    75% {
+        transform: rotate(10deg) scale(1);
+    }
+
+    100% {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+.garage-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 20px;
+}
+
+.garage-container .card-body .garage-card {
+    padding: 20px;
+    max-width: 500px;
+    background-color: #16191f;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: fit-content;
+    position: relative;
+    border-radius: 15px;
+    border: 1px solid #2b313d;
+    box-shadow: 0 0 10px black;
+    gap: 10px;
+}
+.garage-container .card-body{
+transition: transform 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+    animation: intro 1s .5s 1 both;
+}
+.garage-container .card-body:nth-child(2) {
+    animation-delay: 1s;
+}
+
+.garage-container .card-body:nth-child(3) {
+    animation-delay: 1.5s;
+}
+
+.garage-container .card-body .garage-card:hover {
+    transform: translateY(-8px);
+    background-color: #141f35;
+    border-color: #3b82f6;
+    box-shadow: 0 10px 25px rgba(20, 31, 53, 0.85);
+}
+
+.garage-container .card-body .garage-card .tag {
+    background-color: #e11d2e;
+    padding: 5px;
+    border-radius: 15px;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: white;
+    text-shadow: 0 0 15px black;
+
+}
+
+.garage-container .card-body .garage-card h3 {
+    color: #f3f4f6;
+    font-size: 35px;
+    text-shadow: 0 0 5px black;
+}
+
+.garage-container .card-body .garage-card img {
+    object-fit: cover;
+    height: 232.19px;
+    width: 90%;
+    border-radius: 15px;
+}
+
+.garage-container .card-body .garage-card p {
+    color: #b0b7c3;
+    font-size: 20px;
+    text-shadow: 0 0 5px black;
+    text-align: center;
+}
+
+.garage-container .card-body .garage-card .descs {
+    width: 90%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+    justify-content: center;
+    align-items: center;
+}
+
+.garage-container .card-body .garage-card .descs .desc {
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.garage-container .card-body .garage-card .descs .desc strong,
+.garage-container .card-body .garage-card .descs .desc span {
+    color: #b0b7c3;
+}
+
+.garage-container .card-body .garage-card .descs .desc span {
+    font-size: 18px;
+}
+
+@keyframes intro {
+    from {
+        opacity: 0;
+        transform: perspective(900px) rotateY(-360deg) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: perspective(900px) rotateY(0deg) scale(1);
+    }
+}
+
+@media (max-width: 767px) {
+    .garage-container {
+        grid-template-columns: 1fr;
+    }
+        h1 {
+            font-size: 32px;
+            letter-spacing: 2px;
+            margin-top: 20px;
+        }
+        .garage-container .card-body .garage-card .tag{
+            position: relative;
+            top: 0px;
+            right: -130px;
+        }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .garage-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}</style>
 </head>
 
 <body>
