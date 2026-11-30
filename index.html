@@ -7,6 +7,7 @@
     <meta name="description" content="garage">
     <link rel="stylesheet" href="/style.css">
     <title>garage game</title>
+    <link rel="stylesheet" href="/css/pro.css">
     <style>* {
     margin: 0;
     padding: 0;
@@ -38,21 +39,20 @@ h1 {
 @keyframes h1-intro {
     0% {
         opacity: 0;
-        transform: scale(1.4);
+        transform: scale(0);
     }
 
     50% {
-        opacity: 1;
-        transform: rotate(-10deg) scale(1);
+        opacity: 0.5;
     }
 
     75% {
-        transform: rotate(10deg) scale(1);
+        opacity: 0.75;
+        transform: scale(1);
     }
 
     100% {
         opacity: 1;
-        transform: rotate(0deg) scale(1);
     }
 }
 
@@ -77,13 +77,15 @@ h1 {
     box-shadow: 0 0 10px black;
     gap: 10px;
 }
-.garage-container .card-body{
-transition: transform 0.3s ease,
+
+.garage-container .card-body {
+    transition: transform 0.3s ease,
         background-color 0.3s ease,
         border-color 0.3s ease,
         box-shadow 0.3s ease;
     animation: intro 1s .5s 1 both;
 }
+
 .garage-container .card-body:nth-child(2) {
     animation-delay: 1s;
 }
@@ -174,16 +176,18 @@ transition: transform 0.3s ease,
     .garage-container {
         grid-template-columns: 1fr;
     }
-        h1 {
-            font-size: 32px;
-            letter-spacing: 2px;
-            margin-top: 20px;
-        }
-        .garage-container .card-body .garage-card .tag{
-            position: relative;
-            top: 0px;
-            right: -130px;
-        }
+
+    h1 {
+        font-size: 32px;
+        letter-spacing: 2px;
+        margin-top: 20px;
+    }
+
+    .garage-container .card-body .garage-card .tag {
+        position: relative;
+        top: 0px;
+        right: -130px;
+    }
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
